@@ -80,6 +80,13 @@ class VectorIndex:
             raise ValueError("Không thể tạo vector cho câu hỏi.")
         return [value / norm for value in pooled]
 
+    def context_token_counts(self, texts):
+        """Count evidence text with the embedding tokenizer, without truncation."""
+        with self._lock:
+            tokenizer = self._load_embedder().tokenizer
+            return tokenizer(texts, truncation=False, add_special_tokens=False,
+                             return_length=True, return_attention_mask=False, verbose=False)["length"]
+
     def with_context(self, context, text):
         """Prefix text with its legal context for embedding, trimmed to the model's token limit."""
         if not context:

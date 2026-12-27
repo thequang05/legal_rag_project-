@@ -338,12 +338,13 @@ class DocumentService:
             except Exception as exc:
                 logger.exception('Search failed')
                 raise ServiceError(503, 'Tìm kiếm tạm thời không khả dụng.') from exc
-            # Reciprocal rank fusion of vector and keyword (BM25) rankings; max_distance still gates every hit.
+            # Reciprocal rank fusion of vector and keyword (BM25) rankings.
             score = {}
             for rank, chunk_id in enumerate([hit['chunk_id'] for hit in vector_hits]):
                 score[chunk_id] = score.get(chunk_id, 0.0) + 1 / (60 + rank)
             for rank, chunk_id in enumerate(lexical_ids):
                 score[chunk_id] = score.get(chunk_id, 0.0) + 1 / (60 + rank)
+            keyword_matches = set(lexical_ids)
             candidates = {hit['chunk_id']: hit for hit in vector_hits}
             for chunk_id, distance in extra.items():
                 candidates[chunk_id] = {'chunk_id': chunk_id, 'document_id': chunk_id.rsplit(':', 1)[0],
@@ -352,7 +353,7 @@ class DocumentService:
             for chunk_id in sorted(candidates, key=lambda c: (-score[c], c)):
                 hit = candidates[chunk_id]
                 # A keyword match is evidence of relevance the embedding may miss, so it gets a looser semantic gate.
-                limit = max_distance if hit['text'] is not None else min(max_distance + self.LEXICAL_DISTANCE_MARGIN, 2)
+                limit = min(max_distance + self.LEXICAL_DISTANCE_MARGIN, 2) if chunk_id in keyword_matches else max_distance
                 if hit['document_id'] not in ready or hit['distance'] > limit:
                     continue
                 evidence = self.evidence(hit['document_id'], hit['chunk_id'])
@@ -385,15 +386,19 @@ class DocumentService:
     LEXICAL_DISTANCE_MARGIN = 0.2
     EXPAND_RADIUS = 12
     MAX_EVIDENCE = 60
+    EXPAND_TOKEN_BUDGET = 4096
 
     def _expand(self, sources):
         """Add the Khoản/Điểm siblings and Điều heading around each hit so the model sees whole lists.
 
         Only real stored chunks are added, so quote verification is unchanged.
         """
-        selected = {}
         def key(chunk):
             return chunk['document_id'], int(chunk['chunk_id'].rsplit(':', 1)[1])
+
+        # Protect the ranked hits before considering any neighboring chunks.
+        selected = {key(source): source.copy() for source in sources[:self.MAX_EVIDENCE]}
+        neighbors = {}
         for source in sources:
             doc_id, index = key(source)
             window = self.registry.chunk_range(doc_id, index - self.EXPAND_RADIUS, index + self.EXPAND_RADIUS + 1)
@@ -414,12 +419,26 @@ class DocumentService:
                     k = index + 1
                     while k in by_index and by_index[k].get('article') == article:
                         keep.add(k); k += 1
-            for k in sorted(keep):
+            for k in sorted(keep - {index}, key=lambda k: (abs(k - index), k)):
                 chunk = by_index[k]
-                selected.setdefault(key(chunk), (chunk, source['distance']))
+                if key(chunk) not in selected:
+                    neighbors.setdefault(key(chunk), (chunk, source['distance']))
+
+        if neighbors and len(selected) < self.MAX_EVIDENCE:
+            texts = [source['text'] for source in selected.values()]
+            texts.extend(chunk['text'] for chunk, _ in neighbors.values())
+            counts = self.index.context_token_counts(texts)
+            remaining = self.EXPAND_TOKEN_BUDGET - sum(counts[:len(selected)])
+            for (chunk_key, (chunk, distance)), cost in zip(neighbors.items(), counts[len(selected):]):
+                if len(selected) == self.MAX_EVIDENCE or remaining <= 0:
+                    break
+                if cost <= remaining:
+                    selected[chunk_key] = {**self.evidence(chunk['document_id'], chunk['chunk_id']),
+                                           'distance': distance}
+                    remaining -= cost
+
         merged = []
-        for _, (chunk, distance) in sorted(selected.items())[:self.MAX_EVIDENCE]:
-            evidence = {**self.evidence(chunk['document_id'], chunk['chunk_id']), 'distance': distance}
+        for _, evidence in sorted(selected.items()):
             if merged and self._continues(merged[-1], evidence):
                 last = merged[-1]
                 last['text'] += evidence['text'][last['end_char'] - evidence['start_char']:]

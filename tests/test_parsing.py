@@ -12,17 +12,13 @@ def test_long_text_is_bounded_and_keeps_page(tmp_path):
     assert all(0 < len(c["text"]) <= 100 for c in chunks)
 
 
-def test_headings_and_inline_references(tmp_path):
+def test_headings_and_inline_references(tmp_path, vietnamese_font):
     import pymupdf as fitz
     path = tmp_path / "law.pdf"
     # Embed a Unicode font so extraction retains Vietnamese article headings.
-    font_path = '/System/Library/Fonts/Supplemental/Arial.ttf'
-    if not __import__('pathlib').Path(font_path).exists():
-        import pytest
-        pytest.skip("Unicode font not installed")
     with fitz.open() as pdf:
         page = pdf.new_page()
-        page.insert_font(fontname="arial", fontfile=font_path)
+        page.insert_font(fontname="arial", fontfile=vietnamese_font)
         page.insert_text((50, 70), "Điều 1. Tiêu đề\nNội dung dẫn chiếu Điều 2. trong câu.\nĐiều 2. Tiêu đề tiếp\nNội dung.", fontname="arial")
         pdf.new_page().insert_text((50, 70), "Continuation")
         pdf.save(path)

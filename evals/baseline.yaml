@@ -1,0 +1,38 @@
+{
+  "git_base": "a3a9b1eb0f945529fe5827dcc73dca67f1bfdc14",
+  "python": "3.12.16",
+  "packages": {
+    "PyMuPDF": "1.28.2", "chromadb": "1.5.9", "sentence-transformers": "5.7.0",
+    "torch": "2.14.1", "transformers": "5.19.0", "tokenizers": "0.23.3",
+    "huggingface-hub": "2.2.0", "numpy": "2.5.4"
+  },
+  "parser": {
+    "sha256": "91d3aa3991237a8bd65c729e70102f10912db8c270ca20a279a8ec95c7a3ee5c",
+    "max_pages": 500, "chunk_chars": 700, "overlap": 100, "pdf_text_sort": true
+  },
+  "embedding": {
+    "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "tokenizer": "TokenizersBackend", "tokenizer_family": "XLM-RoBERTa",
+    "max_seq_length": 128,
+    "normalize_embeddings": true, "distance": "cosine"
+  },
+  "reranker": {
+    "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "max_length": 256
+  },
+  "retrieval": {
+    "top_k": 5, "max_distance": 0.5, "lexical_distance_margin": 0.2,
+    "bm25_k1": 1.2, "bm25_b": 0.75, "rrf_k": 60,
+    "candidate_pool_min": 20, "candidate_pool_factor": 3, "expand_radius": 12,
+    "max_evidence": 60, "after_expand_token_budget": 4096
+  },
+  "corpus": {
+    "development": ["DOC_003", "DOC_015", "DOC_063", "DOC_066", "DOC_086", "DOC_136", "DOC_137", "DOC_138"],
+    "pdfs": 158, "pages": 5551, "raw_chunks": 71669
+  },
+  "device": "cpu",
+  "torch_threads": 4,
+  "python_hash_seed": "0"
+}

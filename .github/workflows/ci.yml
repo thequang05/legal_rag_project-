@@ -1,0 +1,39 @@
+name: Offline regression tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      ANONYMIZED_TELEMETRY: "False"
+      OPENAI_API_KEY: ""
+      BACKEND_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Unicode font for PDF fixtures
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-dejavu-core
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Verify original parser
+        run: git diff --exit-code a3a9b1eb0f945529fe5827dcc73dca67f1bfdc14 -- backend/parsing.py
+      - name: Run Python tests with fixture models
+        run: python -m pytest
+      - name: Run frontend tests
+        run: node --test tests/frontend.test.mjs

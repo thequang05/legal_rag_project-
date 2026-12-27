@@ -57,3 +57,7 @@ Thumbs.db
 
 .pytest_cache/
 .coverage
+
+# Bộ câu hỏi và kết quả thô của benchmark P0
+/evals/cases.jsonl
+/evals/results/

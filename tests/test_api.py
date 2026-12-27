@@ -23,6 +23,9 @@ class TestIndex(VectorIndex):
     def embed(self, texts):
         return [[1.0, float('capital' in text.lower()), 0.1] for text in texts]
 
+    def context_token_counts(self, texts):
+        return [len(text.split()) for text in texts]
+
 
 class Generator:
     def answer(self, question, sources):
@@ -259,15 +262,14 @@ def test_password_protected_pdf_is_rejected(stack):
     assert response.status_code == 422 and "mật khẩu" in response.json()["detail"]
 
 
-@pytest.mark.skipif(not __import__("os").path.exists("/System/Library/Fonts/Supplemental/Arial.ttf"), reason="needs a font with Vietnamese glyphs")
-def test_ask_expands_hit_to_clause_siblings_and_heading(stack):
+def test_ask_expands_hit_to_clause_siblings_and_heading(stack, vietnamese_font):
     client, service, _ = stack
     lines = ["Điều 1. Licence conditions", "1. A licence is granted when all of the following hold:",
              "a) Registered enterprise;", "b) Minimum capital of 500 million;", "c) Legal representative not barred.",
              "Điều 2. Other"]
     with fitz.open() as pdf:
         page = pdf.new_page()
-        page.insert_font(fontname="vn", fontfile="/System/Library/Fonts/Supplemental/Arial.ttf")
+        page.insert_font(fontname="vn", fontfile=vietnamese_font)
         for i, line in enumerate(lines):
             page.insert_text((72, 100 + 20 * i), line, fontname="vn")
         content = pdf.tobytes()
@@ -296,13 +298,12 @@ def test_verbatim_check_ignores_line_break_whitespace_but_not_words():
     assert verbatim("Bị rút tiền hàng loạt và có nguy cơ gây mất an toàn", text) == "Bị rút tiền hàng loạt\nvà có nguy cơ  gây mất an toàn"
 
 
-@pytest.mark.skipif(not __import__("os").path.exists("/System/Library/Fonts/Supplemental/Arial.ttf"), reason="needs a font with Vietnamese glyphs")
-def test_hybrid_search_finds_keyword_match_when_vectors_cannot_tell_chunks_apart(stack):
+def test_hybrid_search_finds_keyword_match_when_vectors_cannot_tell_chunks_apart(stack, vietnamese_font):
     client, service, _ = stack
     lines = ["Điều 1. Phạm vi điều chỉnh", "Điều 2. Đối tượng áp dụng", "Điều 3. Giải thích từ ngữ"]
     with fitz.open() as pdf:
         page = pdf.new_page()
-        page.insert_font(fontname="vn", fontfile="/System/Library/Fonts/Supplemental/Arial.ttf")
+        page.insert_font(fontname="vn", fontfile=vietnamese_font)
         for i, line in enumerate(lines):
             page.insert_text((72, 100 + 20 * i), line, fontname="vn")
         content = pdf.tobytes()

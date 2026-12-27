@@ -1,10 +1,8 @@
 """P0 workflow/invariant tests, not a legal quality benchmark."""
 import json
 import sqlite3
-from pathlib import Path
 
 import pymupdf
-import pytest
 from fastapi.testclient import TestClient
 
 from backend.api import create_app
@@ -100,9 +98,7 @@ def test_relationships_cycles_remove_and_review_reset(stack):
     assert result.status_code==200 and not result.json()['relationships']
 
 
-def unicode_pdf():
-    font=Path('/System/Library/Fonts/Supplemental/Arial.ttf')
-    if not font.exists(): pytest.skip('Unicode font not present')
+def unicode_pdf(font):
     with pymupdf.open() as pdf:
         for text in ['Điều 1. Yêu cầu\n1. Ngân hàng phải duy trì vốn phù hợp.\na) Bảo mật thông tin khách hàng.\n2. Kiểm tra hồ sơ trước khi duyệt.',
                      'Tiếp tục khoản hai.\nĐiều 2. Quy định khác\n1. Đối chiếu nguồn tài liệu gốc.']:
@@ -110,9 +106,9 @@ def unicode_pdf():
         return pdf.tobytes()
 
 
-def test_exact_article_clause_point_offsets_highlight_and_claims(stack,monkeypatch):
+def test_exact_article_clause_point_offsets_highlight_and_claims(stack,monkeypatch,vietnamese_font):
     c,svc,_=stack
-    content=unicode_pdf();id=upload(c,content).json()['document']['id'];wait_status(c,id)
+    content=unicode_pdf(vietnamese_font);id=upload(c,content).json()['document']['id'];wait_status(c,id)
     chunks=c.get(f'/documents/{id}/chunks').json()
     assert any(e['article']=='Điều 1' and e['clause']=='1' and e['point']=='a' for e in chunks)
     assert any(e['page']==2 and e['article']=='Điều 1' and e['clause']=='2' for e in chunks)

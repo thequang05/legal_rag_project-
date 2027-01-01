@@ -112,7 +112,7 @@ Ví dụ cấu trúc `/ask`:
 }
 ```
 
-Citation là đường dẫn tương đối. Client có API key cần tải file bằng request có header, rồi hiển thị/download; click link trực tiếp không tự thêm header. Hệ thống kiểm tra từng claim có quote nguyên văn khớp nguồn và tự dựng answer từ các quote. Không có lời diễn giải tự do của model trong answer. Kiểm tra lại revision/duyệt sau khi model trả về. Khi không có nguồn, quote sai hoặc nguồn thay đổi, trả chưa đủ thông tin. Thiếu OpenAI key khi cần chọn căn cứ: 503; lỗi nhà cung cấp/response: 502. Chi tiết quy tắc và giới hạn: [P0.md](P0.md).
+Citation là đường dẫn tương đối. Client có API key cần tải file bằng request có header, rồi hiển thị/download; click link trực tiếp không tự thêm header. Hệ thống kiểm tra từng claim có quote nguyên văn khớp nguồn và tự dựng answer từ các quote. Không có lời diễn giải tự do của model trong answer. Kiểm tra lại revision/duyệt sau khi model trả về. Khi không có nguồn, quote sai hoặc nguồn thay đổi, trả chưa đủ thông tin. Thiếu OpenAI key khi cần chọn căn cứ: 503; lỗi nhà cung cấp/response: 502. Chi tiết quy tắc và giới hạn: [quy trình duyệt nguồn và quản lý phiên bản](DOCUMENT_REVIEW.md).
 
 ## Dữ liệu và trạng thái
 
@@ -127,7 +127,7 @@ DATA_DIR/                  # mặc định ./data/backend, tách khỏi DB demo 
 
 - Luồng: `queued → processing → ready` hoặc `failed`.
 - SHA-256 toàn file là ID; upload cùng bytes trả bản đã có, không xử lý lại. Hai file khác nhau có namespace chunk khác nhau.
-- File thay đổi cần nạp bản mới với parent_id và metadata.version để cùng nhóm; không ghi đè file gốc. Hồ sơ có quan hệ sửa đổi/thay thế và quyết định duyệt. Xem [P0.md](P0.md).
+- File thay đổi cần nạp bản mới với parent_id và metadata.version để cùng nhóm; không ghi đè file gốc. Hồ sơ có quan hệ sửa đổi/thay thế và quyết định duyệt. Xem [quy trình duyệt nguồn và quản lý phiên bản](DOCUMENT_REVIEW.md).
 - Sau restart, `processing` chuyển về `queued`; worker xóa chunk dở trước khi nạp lại. Chỉ tài liệu `ready` và `approved` được tìm kiếm.
 - Xóa giữ tombstone `deleted` và lịch sử sau khi dọn PDF/vector/đoạn. Dùng trạng thái `deleting`; nếu gián đoạn, worker tiếp tục dọn sau restart. Không trả chunk đang xóa.
 - PDF lỗi, mã hóa có mật khẩu, rỗng hoặc quá số trang bị từ chối. Nếu có trang không trích được text, ingestion thất bại và báo cần OCR; chưa tích hợp OCR.

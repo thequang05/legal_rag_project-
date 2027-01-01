@@ -1,4 +1,4 @@
-"""P0 workflow/invariant tests, not a legal quality benchmark."""
+"""Document review, versioning and access-control tests."""
 import json
 import sqlite3
 
@@ -182,7 +182,7 @@ def test_reupload_deleted_bytes_restores_same_version_as_draft(stack):
     assert c.get(f'/documents/{id}/history').json()[0]['event']=='restored'
 
 
-def test_p0_routes_require_api_key(tmp_path):
+def test_document_routes_require_api_key(tmp_path):
     settings=Settings(data_dir=tmp_path,api_key='secret')
     svc=DocumentService(settings,index=TestIndex(tmp_path/'chroma','test'),generator=Generator())
     with TestClient(create_app(settings,svc)) as c:

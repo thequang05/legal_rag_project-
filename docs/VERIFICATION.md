@@ -1,19 +1,19 @@
 # Kiểm chứng giao diện và backend API
 
-## Bản 1.1 P0 — 2026-10-17
+## Bản 1.1 — 2026-10-17
 
 - **33 test Python + 8 test JavaScript đạt**. Đây là kiểm thử chức năng/invariant; không xây dựng bộ đánh giá chuẩn theo yêu cầu.
-- `tests/test_p0.py`: metadata, ngày, revision conflict, PATCH từng trường không làm mất dữ liệu, cổng duyệt, phiên bản/dedup, xóa đúng bản, phục hồi cùng ID về draft, quan hệ và chặn vòng lặp, auth các route P0.
+- `tests/test_document_review.py`: metadata, ngày, revision conflict, PATCH từng trường không làm mất dữ liệu, cổng duyệt, phiên bản/dedup, xóa đúng bản, phục hồi cùng ID về draft, quan hệ và chặn vòng lặp, auth các API quản lý văn bản.
 - Parser/nguồn: PDF tiếng Việt hai trang có Điều/Khoản/Điểm, tiếp nối khoản qua trang; đối chiếu exact offsets với PDF thật; ảnh đánh dấu khác ảnh gốc; chặn chunk khác tài liệu/trang. Token splitting giữ offsets đã được kiểm tra.
 - Claims: quote phải nằm nguyên văn trong nguồn, ID đúng, không rỗng; bỏ lời diễn giải ngoài schema. Rút duyệt trong lúc sinh đáp án làm hệ thống bỏ kết quả. OpenAI SDK được kiểm tra qua HTTP mock; chưa gọi provider bằng key thật.
 - Migration: dựng registry kiểu cũ và chunk schema 2, nâng sang 3 giữ nguyên bytes PDF và ID, tái xử lý có đoạn nguồn, mặc định draft.
 - Model thật: smoke PDF tiếng Việt với Chroma persistent và model cached, chạy offline. Kiểm tra upload → metadata → duyệt → search → exact offsets → xóa. 6 chunk, câu hỏi ngắn có distance khoảng 0.2255.
-- Wheel 1.1.0: cài vào thư mục tách biệt, chạy ngoài repo; xác nhận import backend từ wheel, frontend/asset legal.js, các route P0. Chạy lại smoke model thật từ backend trong wheel thành công.
+- Wheel 1.1.0: cài vào thư mục tách biệt, chạy ngoài repo; xác nhận import backend từ wheel, frontend/asset legal.js, các API quản lý văn bản. Chạy lại smoke model thật từ backend trong wheel thành công.
 - GUI: đã thử lưu metadata, duyệt bản 1, nạp bản 2 cùng nhóm về draft, ghi quan hệ thay thế bản 1; tra cứu chỉ bản 1 đã duyệt; mở PDF đánh dấu Điều 1/Khoản 1 cùng quote, ID, SHA-256 và revision. Bộ lọc duyệt nguồn đã kiểm tra trực tiếp.
 - Responsive hồ sơ: 375 px, pageWidth=375 và dialogWidth=343, nội dung dialog không tràn ngang. Reset viewport sau kiểm tra.
 - PDF giả dùng cho GUI được dọn khỏi kho hoạt động; tombstone/lịch sử vẫn được giữ theo thiết kế. Không sửa/xóa tài liệu khác.
 - `pip check`, `git diff --check`, `docker compose config --quiet` đạt. Chưa build/chạy Docker image.
-- Ảnh bằng chứng: [Hồ sơ và duyệt](screenshots/p0-document-review.png), [nguồn trích dẫn](screenshots/p0-source-evidence-final.png).
+- Ảnh bằng chứng: [Hồ sơ và duyệt](screenshots/document-review.png), [nguồn trích dẫn](screenshots/source-evidence-final.png).
 
 ## Lịch sử bản đầu — 2026-10-15
 

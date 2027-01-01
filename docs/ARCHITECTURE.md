@@ -35,4 +35,4 @@ backend/service.py
 
 Chưa có OCR, xác minh hiệu lực văn bản, hội thoại nhiều lượt theo ngữ cảnh, SSO/quyền từng tài liệu hoặc worker phân tán. Shared API key áp dụng toàn kho. Câu trả lời dùng quote nguyên văn đã kiểm tra; việc chọn đoạn không tự chứng minh đã bao quát đủ điều kiện, ngoại lệ hay hiệu lực pháp lý.
 
-Registry lưu metadata theo phiên bản, revision để chống ghi đè chỉnh sửa và snapshot lịch sử. Chunks nguyên văn cùng offsets nằm trong SQLite; Chroma chỉ dùng tìm ứng viên. Search đối chiếu lại nội dung chunk, chỉ cho bản `ready` + `approved`. `/ask` bỏ lời diễn giải của model, chỉ dựng câu trả lời từ quote khớp chính xác; kiểm tra lại revision/duyệt sau khi model trả về. Xem [P0.md](P0.md).
+Registry lưu metadata theo phiên bản, revision để chống ghi đè chỉnh sửa và snapshot lịch sử. Chunks nguyên văn cùng offsets nằm trong SQLite; Chroma chỉ dùng tìm ứng viên. Search đối chiếu lại nội dung chunk, chỉ cho bản `ready` + `approved`. `/ask` bỏ lời diễn giải của model, chỉ dựng câu trả lời từ quote khớp chính xác; kiểm tra lại revision/duyệt sau khi model trả về. Xem [quy trình duyệt nguồn và quản lý phiên bản](DOCUMENT_REVIEW.md).

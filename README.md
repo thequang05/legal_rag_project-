@@ -33,11 +33,16 @@ python app.py
 
 Nếu backend có `BACKEND_API_KEY`, nhập key trong **Cài đặt kết nối** trên giao diện. Key chỉ được giữ trong bộ nhớ của trang, không lưu localStorage và không đưa vào URL. Đây là key truy cập backend, không phải OpenAI API key.
 
-Trong hồ sơ có **Nạp phiên bản mới**, quan hệ **sửa đổi/thay thế** và lịch sử chỉnh sửa. Sửa hồ sơ/quan hệ sẽ rút duyệt, yêu cầu duyệt lại. File mới không ghi đè bản cũ. Chi tiết: [quy trình P0](docs/P0.md).
+Trong hồ sơ có **Nạp phiên bản mới**, quan hệ **sửa đổi/thay thế** và lịch sử chỉnh sửa. Sửa hồ sơ/quan hệ sẽ rút duyệt, yêu cầu duyệt lại. File mới không ghi đè bản cũ. Xem [quy trình duyệt nguồn và quản lý phiên bản](docs/DOCUMENT_REVIEW.md).
 
 Hỏi đáp AI hiện chọn các trích đoạn nguyên văn được backend kiểm tra với nguồn; không hiển thị lời diễn giải tự do của model.
 
 PDF scan cần OCR trước. Tài liệu tải lên chưa được xác minh hiệu lực pháp lý. Mỗi câu hỏi xử lý độc lập; lịch sử tra cứu chỉ ở trong trang hiện tại và mất khi tải lại trang.
+
+## Nạp dữ liệu và đánh giá tìm kiếm
+
+- [Nạp PDF luật từ tệp ZIP](docs/PDF_INGESTION.md)
+- [Chạy đánh giá truy xuất](evals/README.md) và [xem kết quả trên 158 PDF](evals/RETRIEVAL_RESULTS.md)
 
 ## Cấu trúc thư mục
 

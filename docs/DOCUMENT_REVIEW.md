@@ -1,6 +1,6 @@
-# P0: văn bản, nguồn và ingestion
+# Quản lý văn bản, phiên bản và trích dẫn
 
-Phạm vi bản 1.1: quản lý văn bản/hiệu lực, trích dẫn kiểm chứng được, ingestion theo phiên bản. Bộ đánh giá chuẩn không triển khai theo yêu cầu.
+Bản 1.1 hỗ trợ quản lý hiệu lực, kiểm tra trích dẫn và lưu từng phiên bản của văn bản.
 
 ## Quy trình trên giao diện
 
@@ -12,14 +12,14 @@ Phạm vi bản 1.1: quản lý văn bản/hiệu lực, trích dẫn kiểm ch�
 6. Ghi quan hệ bản đang mở **sửa đổi/bổ sung** hoặc **thay thế** đúng phiên bản đích; ghi phạm vi/căn cứ và ngày nếu biết. Cấm tự tham chiếu, trùng quan hệ và vòng lặp. Quan hệ không tự sửa nội dung hay ngày hiệu lực bản đích; người vận hành cập nhật riêng khi có căn cứ.
 7. Sửa hồ sơ, thêm/gỡ quan hệ làm bản nguồn về chờ duyệt. Mỗi thay đổi dùng `expected_revision`; hồ sơ đã bị sửa ở nơi khác trả 409, cần tải lại. Lịch sử lưu snapshot trước đây theo từng lần ghi nhận.
 
-Tên người duyệt là thông tin tự khai bởi người giữ shared API key, chưa phải danh tính được SSO xác thực hoặc phân quyền reviewer. Những phần đó thuộc P1.
+Tên người duyệt là thông tin tự khai bởi người giữ shared API key, chưa phải danh tính được SSO xác thực hoặc phân quyền reviewer.
 
 ## Hiệu lực
 
 - `effective_from`: ngày bắt đầu nếu xác định được; `effective_to`: ngày đầu tiên không còn áp dụng (mốc cuối không bao gồm).
 - Null nghĩa là chưa xác định, không đồng nghĩa có hiệu lực vô hạn. Luôn có `validity_note` ghi căn cứ và giới hạn hiểu biết.
 - Nhãn `unknown`, `not_yet_effective`, `expired`, `within_recorded_dates` chỉ so với khoảng ngày đã nhập, không xác nhận đầy đủ hiệu lực pháp lý.
-- Chưa có bộ máy suy diễn hợp nhất văn bản hay lọc thời điểm áp dụng (P1). Có thể tra cả bản cũ đã duyệt; kết quả luôn ghi phiên bản và tình trạng ngày. Không tự gọi một bản là “đang có hiệu lực”.
+- Chưa có bộ máy suy diễn hợp nhất văn bản hay lọc thời điểm áp dụng. Có thể tra cả bản cũ đã duyệt; kết quả luôn ghi phiên bản và tình trạng ngày. Không tự gọi một bản là “đang có hiệu lực”.
 
 ## Trích dẫn
 

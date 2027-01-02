@@ -42,6 +42,8 @@ PDF scan cần OCR trước. Tài liệu tải lên chưa được xác minh hi�
 ## Nạp dữ liệu và đánh giá tìm kiếm
 
 - [Nạp PDF luật từ tệp ZIP](docs/PDF_INGESTION.md)
+- [Trích xuất và đối chiếu đoạn văn bản với PDF gốc](docs/CHUNK_REVIEW.md)
+- [So sánh hai cách chia đoạn trên cùng trang PDF và xem kết quả truy xuất](docs/CHUNK_COMPARISON.md)
 - [Chạy đánh giá truy xuất](evals/README.md) và [xem kết quả trên 158 PDF](evals/RETRIEVAL_RESULTS.md)
 
 ## Cấu trúc thư mục

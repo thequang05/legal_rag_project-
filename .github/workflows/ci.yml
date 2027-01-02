@@ -36,4 +36,4 @@ jobs:
       - name: Run Python tests with fixture models
         run: python -m pytest
       - name: Run frontend tests
-        run: node --test tests/frontend.test.mjs
+        run: node --test tests/*.test.mjs

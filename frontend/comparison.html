@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>So sánh đoạn trích · VietLegal</title>
+  <link rel="stylesheet" href="/assets/review.css">
+  <link rel="stylesheet" href="/assets/comparison.css">
+  <script defer src="/assets/comparison.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo" data-icon="book"></span>VietLegal</div>
+  <h1>So sánh đoạn trích</h1>
+  <div class="progress"><span id="progressText"></span><progress id="progress" max="50" value="0"></progress></div>
+  <button id="help" class="icon" title="Hướng dẫn" aria-label="Hướng dẫn" data-icon="help"></button>
+  <a class="button" href="/api/export" download aria-label="Xuất đánh giá"><i data-icon="download"></i><span>Xuất đánh giá</span></a>
+</header>
+<main>
+  <aside id="queue">
+    <div class="controls">
+      <div class="tabs"><button id="sample" aria-pressed="true">Mẫu 50</button><button id="all" aria-pressed="false">Toàn bộ</button></div>
+      <label class="search"><i data-icon="search"></i><input id="q" type="search" placeholder="Tìm tên PDF…" aria-label="Tìm trong danh sách"></label>
+      <div class="filter"><strong id="total"></strong><select id="status" aria-label="Lọc đánh giá">
+        <option value="all">Tất cả</option><option value="pending">Chưa chấm</option><option value="v1">V1 tốt hơn</option><option value="v2">V2 tốt hơn</option><option value="equal">Ngang nhau</option><option value="neither">Cả hai lỗi</option>
+      </select></div>
+    </div>
+    <nav id="list" aria-label="Tài liệu"></nav>
+    <div id="paging"><button id="prev" aria-label="Mẫu trước" data-icon="left"></button><span id="position"></span><button id="next" aria-label="Mẫu tiếp theo" data-icon="right"></button></div>
+  </aside>
+  <section class="work" aria-label="Trang PDF">
+    <div class="toolbar">
+      <button class="icon" id="showList" title="Danh sách" aria-label="Danh sách" data-icon="panel"></button>
+      <span class="file"><i data-icon="file"></i><strong id="filename">PDF gốc</strong></span>
+      <div class="page-nav">
+        <button class="icon" id="back" disabled aria-label="Trang PDF trước" data-icon="left"></button>
+        <input type="number" min="1" id="page" aria-label="Số trang PDF"><span id="pageCount"></span>
+        <button class="icon" id="forward" disabled aria-label="Trang PDF tiếp theo" data-icon="right"></button>
+      </div>
+      <div class="tools">
+        <button id="smaller" class="icon" aria-label="Thu nhỏ" data-icon="minus"></button>
+        <button id="zoom" title="Vừa chiều rộng">100%</button>
+        <button id="larger" class="icon" aria-label="Phóng to" data-icon="plus"></button>
+      </div>
+    </div>
+    <div id="viewer">
+      <div id="paper" hidden><img id="pdf" alt="Trang PDF"><div id="marks"></div></div>
+      <div id="placeholder" role="status">Đang mở PDF…</div>
+    </div>
+    <div class="legend">
+      <button class="layer v1" id="showV1" aria-pressed="true"><i></i>V1 · Gốc</button>
+      <button class="layer v2" id="showV2" aria-pressed="true"><i></i>V2 · Cấu trúc</button>
+      <button class="mini" id="focus" title="Cuộn đến đoạn đang chọn"><i data-icon="focus"></i>Định vị</button>
+    </div>
+  </section>
+  <section id="inspection" aria-label="So sánh V1 và V2">
+    <div class="toolbar"><h2>Đối chiếu trên trang</h2><button class="mini" id="removed" disabled>Phần đã lọc</button></div>
+    <div id="cards">
+      <article id="v1" class="v1" aria-label="Phiên bản gốc"></article>
+      <article id="v2" class="v2" aria-label="Phiên bản cấu trúc"></article>
+    </div>
+    <fieldset id="actions" disabled>
+      <div class="decision"><h3>Đánh giá trang này</h3><span id="saved" role="status"></span></div>
+      <div id="choices">
+        <button data-value="v1">V1 tốt hơn</button><button data-value="v2">V2 tốt hơn</button>
+        <button data-value="equal">Ngang nhau</button><button data-value="neither">Cả hai lỗi</button>
+      </div>
+      <textarea id="note" rows="1" maxlength="2000" placeholder="Ghi chú về cách chia đoạn…" aria-label="Ghi chú đánh giá"></textarea>
+      <div class="savebar"><button class="mini" id="reset">Bỏ lựa chọn</button><button id="save"><i data-icon="check"></i>Lưu đánh giá</button></div>
+    </fieldset>
+  </section>
+</main>
+<dialog id="dialog"><button id="closeDialog" aria-label="Đóng" data-icon="close"></button><h2 id="topic"></h2><div id="info"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

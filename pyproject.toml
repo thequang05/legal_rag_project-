@@ -21,4 +21,4 @@ testpaths = ["tests"]
 pythonpath = ["."]
 
 [tool.setuptools.package-data]
-frontend = ["index.html", "assets/*.css", "assets/*.js"]
+frontend = ["index.html", "review.html", "comparison.html", "assets/*.css", "assets/*.js"]
